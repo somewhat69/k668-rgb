@@ -5,14 +5,46 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "redragon-k668-driver"
 version = "1.1.0"
-description = "Cross-platform Open-Source RGB Lighting, Key/Fn Remapper & Macro Studio for Redragon K668 (VID=0x258A, PID=0x0049)"
+description = "Cross-platform Open-Source RGB Lighting, 48-Slot Fn/Layer-2 Key Remapper & Macro Studio for Redragon K668 Trundle (VID=0x258A, PID=0x0049)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
+keywords = [
+    "redragon",
+    "redragon-k668",
+    "k668",
+    "rgb",
+    "mechanical-keyboard",
+    "keyboard-driver",
+    "macros",
+    "keymap",
+    "hid",
+    "pyqt6",
+    "cross-platform",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: MacOS X",
+    "Environment :: Win32 (MS Windows)",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Hardware",
+    "Topic :: Utilities",
+]
 dependencies = [
     "PyQt6>=6.6.0",
     "hidapi>=0.14.0; sys_platform == 'darwin'",
 ]
+
+[project.urls]
+Homepage = "https://github.com/somewhat69/k668-rgb"
+Repository = "https://github.com/somewhat69/k668-rgb"
+Releases = "https://github.com/somewhat69/k668-rgb/releases"
 
 [project.scripts]
 k668ctl = "k668.cli:main"

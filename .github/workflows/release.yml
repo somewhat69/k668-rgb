@@ -116,4 +116,11 @@ jobs:
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
+          name: "Redragon K668 Driver ${{ github.ref_name }}"
+          generate_release_notes: true
+          body: |
+            Single self-contained PyQt6 Desktop Studio + CLI binary for Redragon K668 (`VID=0x258A`, `PID=0x0049`).
+            Supports hardware flash RGB/keymaps/48-slot Fn layer, unlimited 108-key Software Layer-2, macros, and minimized login auto-start.
+
+            See the [Installation Guide](https://github.com/somewhat69/k668-rgb#installation-guide) in the README for Windows, Linux, and macOS setup instructions.
           files: artifacts/*
