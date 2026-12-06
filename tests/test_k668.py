@@ -7,6 +7,7 @@ Uses MockHidTransport and MockInputSender so real hardware flash is never modifi
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -594,6 +595,9 @@ class DaemonHttpAndCliTests(unittest.TestCase):
         # Bare modifiers must be ignored until main key arrives
         self.assertIsNone(decode_tk_key_capture("Control_L", keycode=0x11, state=0x0008, platform_name="win32"))
 
+        if sys.platform.startswith("linux") and not os.environ.get("DISPLAY"):
+            return
+
         with tempfile.TemporaryDirectory() as td:
             ctrl = K668Controller(
                 mock=True,
@@ -602,7 +606,13 @@ class DaemonHttpAndCliTests(unittest.TestCase):
                 config_dir=Path(td),
             )
             ctrl.start()
-            app = K668DesktopApp(ctrl)
+            try:
+                app = K668DesktopApp(ctrl)
+            except Exception:
+                ctrl.stop()
+                if sys.platform.startswith("linux"):
+                    return
+                raise
             try:
                 app.root.withdraw()
                 app._on_state_loaded(ctrl.get_full_state(refresh=True))

@@ -54,7 +54,7 @@ pyinstaller --noconfirm --clean --onefile --windowed --icon assets/k668.ico --ex
 ```
 Linux:
 ```bash
-pyinstaller --noconfirm --clean --onefile --windowed --icon assets/k668.png --exclude-module tkinter --exclude-module _tkinter --add-data "assets:assets" --add-data "ui:ui" --name RedragonK668Driver RedragonK668Driver.pyw
+pyinstaller --noconfirm --clean --onefile --windowed --exclude-module tkinter --exclude-module _tkinter --add-data "assets:assets" --add-data "ui:ui" --name RedragonK668Driver RedragonK668Driver.pyw
 ```
 macOS:
 ```bash
