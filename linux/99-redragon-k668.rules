@@ -1,0 +1,11 @@
+# Redragon K668 Trundle (Sinowealth VID=0x258A PID=0x0049) udev rules
+# Install on Linux:
+#   sudo cp 99-redragon-k668.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# Non-root read/write access to Redragon K668 hidraw interfaces
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="0049", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="0049", MODE="0660", TAG+="uaccess"
+
+# Optional access to /dev/uinput and event devices for software macros without root
+KERNEL=="uinput", SUBSYSTEM=="misc", MODE="0660", GROUP="input", TAG+="uaccess"

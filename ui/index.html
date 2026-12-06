@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redragon K668 Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">K668</div>
+        <div>
+          <h1>Redragon K668 Studio</h1>
+          <div class="sub">RGB Lighting · 48-Key Fn Layer · Macros &amp; Shortcuts</div>
+        </div>
+      </div>
+      <div class="status-group">
+        <span id="pill-conn" class="pill pill-warn">Connecting...</span>
+        <span id="pill-app" class="pill pill-muted">App: —</span>
+        <button id="btn-panic" class="btn btn-danger btn-sm" title="Immediately stop all running macros">Stop Macros</button>
+        <button id="btn-reconnect" class="btn btn-ghost btn-sm" title="Re-read state from keyboard">Refresh</button>
+      </div>
+    </header>
+
+    <!-- Primary Navigation -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="lighting">✨ Lighting</button>
+      <button class="tab" data-tab="remap">⌨️ Keys &amp; Fn Layer</button>
+      <button class="tab" data-tab="macros">⚡ Macros</button>
+      <button class="tab" data-tab="shortcuts">🎯 Shortcut Glow</button>
+      <button class="tab" data-tab="backups">💾 Backups &amp; Info</button>
+    </nav>
+
+    <!-- Shared Visual Keyboard Deck -->
+    <section class="deck-card">
+      <div class="deck-header">
+        <div class="deck-guidance">
+          <span id="deck-step-badge" class="step-pill">Tip</span>
+          <span id="deck-hint">Click any preset or mode below — changes apply straight to your keyboard.</span>
+        </div>
+        <div id="deck-context-actions" class="row-inline wrap-gap"></div>
+      </div>
+      <div id="kbd-board" class="kbd-board" aria-label="Interactive Redragon K668 Keyboard"></div>
+      <div id="kbd-tooltip" class="kbd-tooltip hidden"></div>
+    </section>
+
+    <main class="panels">
+      <!-- TAB 1: LIGHTING (Unified Hardware + Live Studio) -->
+      <section id="tab-lighting" class="panel active">
+        <div class="toolbar-card">
+          <div class="row-inline space-between wrap-gap">
+            <div class="segmented-big">
+              <button id="light-mode-hw" class="seg-btn active">
+                <strong>On-Board Memory</strong>
+                <span>Saved in keyboard · Works offline</span>
+              </button>
+              <button id="light-mode-live" class="seg-btn">
+                <strong>Live Studio &amp; Reactive</strong>
+                <span>Ripples on keypress · Painter · 12 FX</span>
+              </button>
+            </div>
+            <div class="scenes-strip">
+              <span class="muted">Quick Scenes:</span>
+              <button class="chip" data-scene="rainbow">🌈 Rainbow Flow</button>
+              <button class="chip" data-scene="ripple">💧 Reactive Ripple</button>
+              <button class="chip" data-scene="gaming">🔥 Gaming WASD</button>
+              <button class="chip" data-scene="crimson">🔴 Crimson Static</button>
+              <button class="chip" data-scene="white">💡 Clean White</button>
+              <button class="chip" data-scene="off">🌑 Lights Off</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hardware RGB Subpanel -->
+        <div id="light-panel-hw" class="grid-2">
+          <div class="card">
+            <div class="row-inline space-between">
+              <h2>Keyboard Effects (22 Built-In)</h2>
+              <span class="badge-soft">Auto-saves on click</span>
+            </div>
+            <div id="hw-modes-grid" class="modes-grid"></div>
+          </div>
+          <div class="card">
+            <h2>Effect Controls &amp; Colors</h2>
+            <div class="slider-group">
+              <div class="slider-row">
+                <label>Animation Speed <strong id="hw-speed-val">2</strong></label>
+                <input id="hw-speed" type="range" min="0" max="4" step="1" value="2" />
+              </div>
+              <div class="slider-row">
+                <label>Brightness <strong id="hw-bright-val">4</strong></label>
+                <input id="hw-bright" type="range" min="0" max="4" step="1" value="4" />
+              </div>
+            </div>
+
+            <div class="row-inline space-between wrap-gap" style="margin: 10px 0;">
+              <label class="switch-card">
+                <input id="hw-rainbow" type="checkbox" />
+                <span>Multi-Color / Rainbow Mode</span>
+              </label>
+              <button id="btn-hw-apply" class="btn btn-primary btn-sm">Apply Now</button>
+            </div>
+
+            <h3>Pick Color Slot</h3>
+            <div id="hw-palette-row" class="palette-row"></div>
+            <div class="row-inline wrap-gap">
+              <button id="btn-hw-save-palette" class="btn btn-ghost btn-sm">Save Custom Colors to Keyboard</button>
+            </div>
+
+            <details class="sub-drawer" style="margin-top: 14px;">
+              <summary>🎨 On-Board Per-Key Custom Slots (CM1 – CM4)</summary>
+              <div class="drawer-body">
+                <p class="muted">Pick a slot, click keys on the keyboard diagram above to paint with the brush color, then click Save &amp; Activate.</p>
+                <div class="row-inline wrap-gap">
+                  <select id="cm-slot">
+                    <option value="1">Custom Slot 1 (Fn+1)</option>
+                    <option value="2">Custom Slot 2 (Fn+2)</option>
+                    <option value="3">Custom Slot 3 (Fn+3)</option>
+                    <option value="4">Custom Slot 4 (Fn+4)</option>
+                  </select>
+                  <label class="inline-lbl">Brush <input id="cm-brush" type="color" value="#ff2e4c" /></label>
+                  <button id="btn-cm-load" class="btn btn-ghost btn-sm">Load</button>
+                  <button id="btn-cm-clear" class="btn btn-ghost btn-sm">Clear</button>
+                  <button id="btn-cm-save" class="btn btn-primary btn-sm">Save &amp; Activate</button>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Live Studio Subpanel -->
+        <div id="light-panel-live" class="grid-2 hidden">
+          <div class="card">
+            <div class="row-inline space-between">
+              <h2>Live Animated Effects</h2>
+              <label class="switch-lbl">
+                <input id="live-enabled" type="checkbox" />
+                <span>Streaming Active</span>
+              </label>
+            </div>
+            <div class="grid-form">
+              <label>Effect Style
+                <select id="live-effect"></select>
+              </label>
+              <label>Reactive Keypress Effect
+                <select id="live-reactive"></select>
+              </label>
+              <label>Primary Color
+                <input id="live-c1" type="color" value="#ff3b30" />
+              </label>
+              <label>Secondary Color
+                <input id="live-c2" type="color" value="#00a8ff" />
+              </label>
+              <label>Speed (<span id="live-speed-val">0.55</span>)
+                <input id="live-speed" type="range" min="0.1" max="2.5" step="0.05" value="0.55" />
+              </label>
+              <label>Brightness (<span id="live-bright-val">90%</span>)
+                <input id="live-bright" type="range" min="0.05" max="1.0" step="0.05" value="0.90" />
+              </label>
+            </div>
+            <div class="row-inline wrap-gap" style="margin-top: 12px;">
+              <label class="checkbox-lbl"><input id="live-react-rainbow" type="checkbox" checked /> Rainbow Ripple Color</label>
+              <label class="inline-lbl">Solid Ripple <input id="live-rcolor" type="color" value="#ffffff" /></label>
+              <button id="btn-live-test-ripple" class="btn btn-secondary btn-sm">Test Wave Pulse</button>
+            </div>
+            <details class="sub-drawer" style="margin-top: 12px;">
+              <summary>⚙️ Reactive Fade &amp; Smoothness Settings</summary>
+              <div class="drawer-body grid-form">
+                <label>Ripple Fade Time (<span id="live-rdur-val">0.75s</span>)
+                  <input id="live-rdur" type="range" min="0.2" max="2.0" step="0.05" value="0.75" />
+                </label>
+                <label>Stream Frame Rate (<span id="live-fps-val">25 FPS</span>)
+                  <input id="live-fps" type="range" min="8" max="35" step="1" value="25" />
+                </label>
+              </div>
+            </details>
+          </div>
+
+          <div class="card">
+            <h2>108-Key Live Painter</h2>
+            <p class="muted">Select <strong>Custom Paint</strong> effect or click the quick cluster buttons below, then click/drag directly across keys on the keyboard above.</p>
+            <div class="row-inline wrap-gap" style="margin-bottom: 12px;">
+              <label class="inline-lbl">Brush Color <input id="live-paint-brush" type="color" value="#00e5ff" /></label>
+              <button id="btn-paint-wasd" class="btn btn-ghost btn-sm">Paint WASD</button>
+              <button id="btn-paint-arrows" class="btn btn-ghost btn-sm">Paint Arrows</button>
+              <button id="btn-paint-mkeys" class="btn btn-ghost btn-sm">Paint M1–M4</button>
+              <button id="btn-paint-clear" class="btn btn-ghost btn-sm">Clear Canvas</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: KEYS & FN LAYER -->
+      <section id="tab-remap" class="panel">
+        <div class="toolbar-card">
+          <div class="row-inline space-between wrap-gap">
+            <div class="segmented-big">
+              <button id="layer-normal" class="seg-btn active">
+                <strong>Normal Key Press</strong>
+                <span>Single press output</span>
+              </button>
+              <button id="layer-fn" class="seg-btn">
+                <strong>Holding Fn + Key</strong>
+                <span id="fn-capacity-badge">31 / 48 hardware slots used (17 free)</span>
+              </button>
+            </div>
+            <div class="row-inline wrap-gap">
+              <button id="btn-remap-m-f13" class="btn btn-secondary btn-sm">Set M1–M4 for Macros</button>
+              <button id="btn-remap-m-factory" class="btn btn-ghost btn-sm">Reset M1–M4</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="row-inline space-between">
+              <h2 id="remap-panel-title">Edit Key Action</h2>
+              <button id="btn-capture-bind" class="btn btn-secondary btn-sm">🎯 Press Key / Shortcut...</button>
+            </div>
+
+            <div class="selected-box" id="remap-selected-box">
+              <div><strong id="remap-key-label">Click any key on the keyboard above</strong></div>
+              <div class="muted" id="remap-key-sub">Green dots show keys with an active Fn+Key function. You can add up to 48 keys to the Fn layer!</div>
+            </div>
+
+            <div class="fn-macro-banner" id="fn-macro-box">
+              <div>
+                <strong>Want Fn + This Key to trigger a full Macro?</strong>
+                <div class="muted">1-click links this key's Fn slot cleanly to a dedicated F13–F24 macro trigger (uses 1 of 48 Fn slots).</div>
+              </div>
+              <button id="btn-fn-make-macro" class="btn btn-primary btn-sm">⚡ Create Fn+Key Macro</button>
+            </div>
+
+            <h3 style="margin-top:12px;">Quick Actions</h3>
+            <div class="chips-grid" id="remap-quick-chips">
+              <button class="chip" data-qbind="Play/Pause">⏯ Play/Pause</button>
+              <button class="chip" data-qbind="Mute">🔇 Mute</button>
+              <button class="chip" data-qbind="Vol +">🔊 Vol +</button>
+              <button class="chip" data-qbind="Vol -">🔉 Vol -</button>
+              <button class="chip" data-qbind="Next Track">⏭ Next</button>
+              <button class="chip" data-qbind="Prev Track">⏮ Prev</button>
+              <button class="chip" data-qbind="Calculator">🧮 Calc</button>
+              <button class="chip" data-qbind="Browser Home">🌐 Browser</button>
+              <button class="chip" data-qbind="Mouse Left">🖱 Left Click</button>
+              <button class="chip" data-qbind="Disabled">🚫 Disable</button>
+            </div>
+
+            <div class="grid-form" style="margin-top: 12px;">
+              <label>Or Choose Any Key / Media / Function
+                <select id="remap-preset"></select>
+              </label>
+              <label>Or Custom Combo (e.g. Ctrl+Shift+T, F13)
+                <input id="remap-custom-spec" type="text" placeholder="Type shortcut or press 🎯 Capture above" />
+              </label>
+            </div>
+            <div class="row-inline wrap-gap" style="margin-top: 12px;">
+              <button id="btn-remap-apply" class="btn btn-primary">Save to Keyboard</button>
+              <button id="btn-fn-free-slot" class="btn btn-danger btn-sm hidden">Remove Fn Action &amp; Free Slot</button>
+              <button id="btn-remap-reset-key" class="btn btn-ghost btn-sm">Reset Normal Key</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Active Custom Keys &amp; Fn Layer Map</h2>
+            <p class="muted" id="fn-explanation">Your keyboard supports <strong>48 simultaneous Fn-layer keys</strong> in flash memory (31 factory + <strong>17 free slots</strong> you can assign to any key like WASD, Q/E/R, or M1–M4!). Need even more? Assign a modifier chord (e.g. <code>Ctrl+Alt+Key</code>) in the Macros tab.</p>
+            <div id="remap-overrides-list" class="overrides-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MACROS -->
+      <section id="tab-macros" class="panel">
+        <div class="callout">
+          <div>
+            <strong>1-Click Top-Right Macro Keys (M1–M4):</strong>
+            Unlock M1–M4 (`F13–F16`) for dedicated macros without changing normal keys, or add macros onto <strong>Fn + Any Key</strong> in the Keys tab!
+          </div>
+          <div class="row-inline wrap-gap">
+            <button id="btn-m-f13" class="btn btn-primary btn-sm">Unlock M1–M4 (F13–F16)</button>
+            <button id="btn-m-factory" class="btn btn-ghost btn-sm">Restore M1–M4 Factory</button>
+          </div>
+        </div>
+
+        <div class="macro-layout">
+          <div class="card macro-sidebar">
+            <div class="row-inline space-between">
+              <h2>Your Macros</h2>
+              <button id="btn-macro-new" class="btn btn-primary btn-sm">+ Blank</button>
+            </div>
+            <div class="templates-grid">
+              <button class="chip" data-tpl="text">💬 Type Text</button>
+              <button class="chip" data-tpl="combo">⌨️ Hotkey</button>
+              <button class="chip" data-tpl="clicker">🖱 Rapid Click</button>
+              <button class="chip" data-tpl="url">🌐 Open URL/App</button>
+            </div>
+            <div id="macro-list" class="macro-list"></div>
+            <details class="sub-drawer" style="margin-top: 10px;">
+              <summary>Recent Activity Log</summary>
+              <div id="macro-log" class="log-box" style="margin-top:6px;">No macros run yet.</div>
+            </details>
+          </div>
+
+          <div class="card macro-editor">
+            <div class="row-inline space-between wrap-gap">
+              <h2>Edit Macro</h2>
+              <div class="row-inline">
+                <button id="btn-macro-run" class="btn btn-secondary btn-sm">▶ Test Run</button>
+                <button id="btn-macro-save" class="btn btn-primary btn-sm">💾 Save Macro</button>
+                <button id="btn-macro-delete" class="btn btn-danger btn-sm">Delete</button>
+              </div>
+            </div>
+
+            <div class="grid-form">
+              <label>Macro Name <input id="m-name" type="text" placeholder="e.g. Quick Git Status" /></label>
+              <label>How Often Should It Run?
+                <select id="m-playmode">
+                  <option value="once">Run Once</option>
+                  <option value="loop">Loop N Times</option>
+                  <option value="while_held">Repeat While Key Held Down</option>
+                  <option value="toggle">Toggle Loop On / Off</option>
+                </select>
+              </label>
+              <label id="m-loops-wrap">Repeat Count <input id="m-loops" type="number" min="1" max="999" value="1" /></label>
+              <label>Only Inside App (optional) <input id="m-appfilter" type="text" placeholder="All apps (or e.g. code|chrome)" /></label>
+            </div>
+
+            <!-- Easy Visual Trigger Picker -->
+            <div class="trigger-box">
+              <div class="row-inline space-between wrap-gap">
+                <strong>Trigger Key:</strong>
+                <div class="row-inline wrap-gap">
+                  <button class="chip trig-quick" data-trig="f13">M1 (F13)</button>
+                  <button class="chip trig-quick" data-trig="f14">M2 (F14)</button>
+                  <button class="chip trig-quick" data-trig="f15">M3 (F15)</button>
+                  <button class="chip trig-quick" data-trig="f16">M4 (F16)</button>
+                  <button id="btn-capture-trigger" class="btn btn-secondary btn-sm">🎯 Press Key...</button>
+                </div>
+              </div>
+              <div class="row-inline wrap-gap" style="margin-top: 8px;">
+                <input id="m-trigger" type="text" placeholder="f13" style="width:120px;" />
+                <span class="muted">+ Modifiers:</span>
+                <label class="checkbox-lbl"><input type="checkbox" class="m-mod" value="ctrl" /> Ctrl</label>
+                <label class="checkbox-lbl"><input type="checkbox" class="m-mod" value="shift" /> Shift</label>
+                <label class="checkbox-lbl"><input type="checkbox" class="m-mod" value="alt" /> Alt</label>
+                <label class="checkbox-lbl"><input type="checkbox" class="m-mod" value="win" /> Win</label>
+                <label class="checkbox-lbl"><input id="m-enabled" type="checkbox" checked /> Enabled</label>
+                <label class="checkbox-lbl"><input id="m-suppress" type="checkbox" checked /> Block Original Key</label>
+              </div>
+            </div>
+
+            <div class="recorder-bar">
+              <button id="btn-rec-start" class="btn btn-danger btn-sm">● Record Live Keys</button>
+              <button id="btn-rec-stop" class="btn btn-secondary btn-sm" disabled>■ Stop Recording</button>
+              <label class="checkbox-lbl"><input id="rec-mouse" type="checkbox" /> Include Mouse Clicks</label>
+              <span id="rec-status" class="muted">Press Esc anytime while recording to finish.</span>
+            </div>
+
+            <div class="row-inline space-between wrap-gap" style="margin-bottom:8px;">
+              <h3>Action Timeline</h3>
+              <div class="row-inline wrap-gap">
+                <button class="btn btn-ghost btn-sm" data-add-step="key_tap">+ Hotkey/Key</button>
+                <button class="btn btn-ghost btn-sm" data-add-step="text">+ Type Text</button>
+                <button class="btn btn-ghost btn-sm" data-add-step="delay">+ Wait (ms)</button>
+                <button class="btn btn-ghost btn-sm" data-add-step="mouse_click">+ Mouse Click</button>
+                <button class="btn btn-ghost btn-sm" data-add-step="command">+ App/URL</button>
+                <button class="btn btn-ghost btn-sm" data-add-step="key_down">+ Hold Key</button>
+                <button class="btn btn-ghost btn-sm" data-add-step="key_up">+ Release Key</button>
+              </div>
+            </div>
+            <div id="macro-steps" class="steps-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SHORTCUT & APP HIGHLIGHTING -->
+      <section id="tab-shortcuts" class="panel">
+        <div class="card">
+          <div class="row-inline space-between wrap-gap">
+            <div>
+              <h2>Smart Shortcut &amp; App Highlighting</h2>
+              <p class="muted">Requires <strong>Live Studio &amp; Reactive</strong> streaming enabled in the Lighting tab. Highlights useful shortcut keys whenever you hold Ctrl/Alt/Win or switch apps.</p>
+            </div>
+            <label class="switch-lbl">
+              <input id="sc-enabled" type="checkbox" checked />
+              <span>Enable Shortcut Glow</span>
+            </label>
+          </div>
+          <div class="row-inline wrap-gap" style="margin: 10px 0;">
+            <label class="inline-lbl" style="min-width: 280px;">Dim Other Keys When Holding Modifier (<strong id="sc-dim-val">22%</strong>)
+              <input id="sc-dim" type="range" min="0.05" max="1.0" step="0.05" value="0.22" style="margin-left:10px; width:150px;" />
+            </label>
+            <button id="btn-sc-add-rule" class="btn btn-primary btn-sm">+ Add New Glow Rule</button>
+          </div>
+          <div id="sc-rules-list" class="rules-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: PROFILES, BACKUPS & DEVICE INFO -->
+      <section id="tab-backups" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Saved Profiles</h2>
+            <p class="muted">Save your full lighting + shortcut + macro setup to switch anytime.</p>
+            <div class="row-inline" style="margin-bottom: 10px;">
+              <input id="prof-name" type="text" placeholder="e.g. Gaming, Coding, Work" style="flex:1;" />
+              <button id="btn-prof-save" class="btn btn-primary btn-sm">Save Profile</button>
+            </div>
+            <div id="profiles-list" class="list-box"></div>
+          </div>
+
+          <div class="card">
+            <div class="row-inline space-between">
+              <h2>Safety Flash Backups</h2>
+              <button id="btn-backup-now" class="btn btn-secondary btn-sm">Create Backup Now</button>
+            </div>
+            <p class="muted">Automatic backup runs before any keyboard write. Click Restore anytime to go back safely.</p>
+            <div id="backups-list" class="list-box"></div>
+
+            <details class="sub-drawer" style="margin-top: 14px;">
+              <summary>🔧 Advanced Hardware Diagnostics &amp; Endpoints</summary>
+              <pre id="diag-box" class="diag-box" style="margin-top: 8px;">Loading...</pre>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

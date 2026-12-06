@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redragon-k668-driver"
+version = "1.1.0"
+description = "Cross-platform Open-Source RGB Lighting, Key/Fn Remapper & Macro Studio for Redragon K668 (VID=0x258A, PID=0x0049)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "PyQt6>=6.6.0",
+    "hidapi>=0.14.0; sys_platform == 'darwin'",
+]
+
+[project.scripts]
+k668ctl = "k668.cli:main"
+redragon-k668 = "k668.cli:unified_main"
+
+[tool.setuptools.packages.find]
+include = ["k668*"]
